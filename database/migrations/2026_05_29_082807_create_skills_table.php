@@ -9,20 +9,21 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void {
-        Schema::create('portfolios', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('skills', function (Blueprint $table) {
             $table->id();
-            $table->string('title'); // Judul Proyek
-            $table->text('description'); // Deskripsi Proyek
-            $table->string('image')->nullable(); // Path gambar proyek
+            $table->string('icon')->nullable();
+            $table->string('title');
             $table->timestamps();
         });
     }
+
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('portfolios');
+        Schema::dropIfExists('skills');
     }
 };

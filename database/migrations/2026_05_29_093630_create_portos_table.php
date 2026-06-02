@@ -9,12 +9,13 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-        public function up(): void {
-        Schema::create('messages', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('portos', function (Blueprint $table) {
             $table->id();
-            $table->string('full_name'); // Nama lengkap pengirim[cite: 1]
-            $table->string('phone_number')->nullable(); // Nomor telepon[cite: 1]
-            $table->text('message'); // Isi pesan[cite: 1]
+            $table->string('title', 255);
+            $table->text('description', 255);
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }
@@ -24,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('messages');
+        Schema::dropIfExists('portos');
     }
 };
